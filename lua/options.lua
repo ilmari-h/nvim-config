@@ -10,7 +10,8 @@ o.shiftwidth = 0
 o.tabstop = 2
 o.ignorecase = true
 o.smartcase = true
-opt.listchars = { tab = " ‥", trail = "-", nbsp = "␣", eol = "↲", space = "·", extends = "»", precedes = "«" }
+opt.listchars = { trail = "-", nbsp = "␣", extends = "»", precedes = "«" }
+opt.clipboard = "unnamedplus"
 o.modeline = false
 o.mouse = "a"
 o.scrolloff = 5

@@ -1,17 +1,12 @@
 local function config()
+  vim.api.nvim_set_hl(0, "DashboardHeader", { fg = "#98c379" })
+
   local version = vim.version()
   local header_title = " neovim v" .. version.major .. "." .. version.minor .. "." .. version.patch
   local header = header_title
     .. [[
 
 ─────────────────────────────────────
-Get started with development features
-
-- Press 1–4 to review the setup files
-- Restart Neovim                     
-- Press m to install packages        
-- Press p to manage plugins          
-
 ]]
 
   local options = {
@@ -54,7 +49,7 @@ Get started with development features
           icon_hl = "DiagnosticInfo",
           desc = " Manage Plugins",
           key = "p",
-          action = "e " .. vim.fn.stdpath("config") .. "/lua/plugins/example.lua",
+          action = "e " .. vim.fn.stdpath("config") .. "/lua/plugins/custom.lua",
         },
         { icon = "󰟾 ", icon_hl = "DiagnosticHint", desc = " Mason", key = "m", action = "Mason" },
         { icon = "󰒲 ", icon_hl = "DiagnosticHint", desc = " Lazy", key = "l", action = "Lazy" },

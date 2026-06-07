@@ -1,10 +1,5 @@
 local map = vim.keymap.set
 
--- clipboard
-map({ "n", "x" }, "+", '"+', { desc = "Use Clipboard Register" })
-map({ "i", "c" }, "<S-Insert>", "<C-r>+", { desc = "Paste from Clipboard" })
-map({ "i", "c" }, "<A-p>", '<C-r>"', { desc = "Paste from Buffer" })
-
 -- edit/selection
 map("n", "<leader>>", "v>", { desc = "Indent the Line" })
 map("x", "<leader>>", ">gv", { desc = "Indent the Block" })
@@ -22,6 +17,10 @@ map("n", "<C-h>", "<C-w>h", { desc = "Window Switch Left" })
 map("n", "<C-l>", "<C-w>l", { desc = "Window Switch Right" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window Switch Down" })
 map("n", "<C-k>", "<C-w>k", { desc = "Window Switch Up" })
+map("n", "<leader>wh", "<C-w>h", { desc = "Window Switch Left" })
+map("n", "<leader>wl", "<C-w>l", { desc = "Window Switch Right" })
+map("n", "<leader>wj", "<C-w>j", { desc = "Window Switch Down" })
+map("n", "<leader>wk", "<C-w>k", { desc = "Window Switch Up" })
 map("n", "<A-Up>", "<C-w>+", { desc = "Window Increase Height" })
 map("n", "<A-Down>", "<C-w>-", { desc = "Window Decrease Height" })
 map("n", "<A-Right>", "<C-w>>", { desc = "Window Increase Width" })
@@ -55,7 +54,7 @@ end, { desc = "Wrap Toggle" })
 -- LSP
 map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = "LSP Add Workspace Folder" })
 map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, { desc = "LSP Remove Workspace Folder" })
-map("n", "<leader>wl", function()
+map("n", "<leader>wL", function()
   vim.print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 end, { desc = "LSP Show Workspace Folder List" })
 map("n", "<leader>qf", vim.diagnostic.setloclist, { desc = "LSP Open Diagnostic Quickfix list" })

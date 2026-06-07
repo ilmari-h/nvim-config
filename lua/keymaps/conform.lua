@@ -1,4 +1,4 @@
 local map = vim.keymap.set
-map("n", "<leader>fm", function()
+map("n", "<leader>cf", function()
   require("conform").format()
 end, { desc = "Conform Format" })
