@@ -27,7 +27,19 @@ map("n", "<A-Right>", "<C-w>>", { desc = "Window Increase Width" })
 map("n", "<A-Left>", "<C-w><", { desc = "Window Decrease Width" })
 
 -- buffer operation
-map("n", "<C-n>", "<cmd>enew<CR>", { desc = "Buffer New" })
+map("n", "<C-n>", "<cmd>tabnew<CR>", { desc = "Tab Page New" })
+map("n", "<leader>tn", "<cmd>tabnew<CR>", { desc = "Tab Page New" })
+map("n", "[t", function()
+  require("tabs").step(-1)
+end, { desc = "Window/Tab Previous (Bar Order)" })
+map("n", "]t", function()
+  require("tabs").step(1)
+end, { desc = "Window/Tab Next (Bar Order)" })
+map("n", "th", "<cmd>tabprevious<CR>", { desc = "Tab Page Previous" })
+map("n", "tl", "<cmd>tabnext<CR>", { desc = "Tab Page Next" })
+map("n", "<leader>tw", function()
+  require("tabs").close_win()
+end, { desc = "Window Close (Closes Tab Page When Last)" })
 map({ "n", "x" }, "<C-s>", function()
   local api = vim.api
   if api.nvim_buf_get_name(0) == "" then
@@ -38,6 +50,14 @@ map({ "n", "x" }, "<C-s>", function()
   end
 end, { desc = "Buffer Save" })
 
+map("n", "<leader>x", function()
+  require("buffer_split").from_current()
+end, { desc = "Buffer Split With Open Buffer" })
+vim.api.nvim_create_user_command("Q", function()
+  require("sessions").save()
+  vim.cmd("qall!")
+end, { desc = "Save Session, Quit All Without Saving Files" })
+
 -- terminal
 map("t", "<Esc>", "<C-\\><C-n><Plug>(TermEsc)", { desc = "Terminal Switch to Normal Mode" })
 map("n", "<Plug>(TermEsc)<Esc>", "i<Esc>", { desc = "Terminal Send Esc" })
@@ -45,13 +65,45 @@ map("n", "<A-i>", "<cmd>terminal<CR><cmd>startinsert<CR>", { desc = "Terminal Op
 
 -- option
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Highlight Clear" })
-map("n", "<leader>wt", function()
+vim.api.nvim_create_user_command("Setwrap", function()
   local wo = vim.wo
   vim.notify("wrap: " .. (wo.wrap and "off" or "on"))
   wo.wrap = not wo.wrap
 end, { desc = "Wrap Toggle" })
+vim.cmd([[cnoreabbrev <expr> setwrap getcmdtype() == ":" && getcmdline() ==# "setwrap" ? "Setwrap" : "setwrap"]])
 
 -- LSP
+map("n", "<leader>d", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "LSP Show Line Diagnostics" })
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local function hover()
+      vim.lsp.buf.hover({ border = "rounded" })
+    end
+    map("n", "K", hover, { buffer = args.buf, desc = "LSP Hover Documentation" })
+    map("n", "<leader>K", hover, { buffer = args.buf, desc = "LSP Hover Documentation" })
+    map("n", "<leader>gr", function()
+      require("telescope.builtin").lsp_references()
+    end, { buffer = args.buf, desc = "LSP References (Telescope)" })
+    map("n", "<leader>gd", function()
+      vim.lsp.buf.definition({
+        on_list = function(list)
+          if #list.items == 1 then
+            local item = list.items[1]
+            vim.cmd("normal! m'")
+            require("tabs").open(item.filename, { pos = { item.lnum, item.col } })
+          elseif #list.items > 1 then
+            require("telescope.builtin").lsp_definitions()
+          end
+        end,
+      })
+    end, { buffer = args.buf, desc = "LSP Definition (Tab Page Aware)" })
+    map("n", "<leader>gc", function()
+      require("telescope.builtin").lsp_incoming_calls()
+    end, { buffer = args.buf, desc = "LSP Incoming Calls (Telescope)" })
+  end,
+})
 map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = "LSP Add Workspace Folder" })
 map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, { desc = "LSP Remove Workspace Folder" })
 map("n", "<leader>wL", function()

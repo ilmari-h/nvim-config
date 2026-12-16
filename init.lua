@@ -4,4 +4,6 @@ vim.schedule(function()
 end)
 
 require("options_pre")
+require("autocmds.projects")
+require("autocmds.sessions")
 require("configs.lazy")

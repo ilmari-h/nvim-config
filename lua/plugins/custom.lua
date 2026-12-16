@@ -20,6 +20,7 @@ return {
     "nvim-telescope/telescope.nvim",
     cmd = "Telescope",
     dependencies = { "nvim-lua/plenary.nvim" },
+    opts = require("configs.telescope"),
     keys = {
       {
         "<leader>f",
@@ -40,12 +41,26 @@ return {
 
   { -- File explorer
     "nvim-tree/nvim-tree.lua",
-    cmd = "NvimTreeToggle",
+    cmd = { "NvimTreeOpen", "NvimTreeToggle", "NvimTreeFindFileToggle" },
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = {},
+    opts = require("configs.nvim-tree"),
     keys = {
-      { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "NvimTree Toggle" },
+      { "<leader>e", "<cmd>NvimTreeFindFileToggle<CR>", desc = "NvimTree Toggle (Reveal Current File)" },
     },
+  },
+
+  { -- Buffer tabs
+    "akinsho/bufferline.nvim",
+    version = "*",
+    event = "VeryLazy",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = require("configs.bufferline"),
+  },
+
+  { -- LSP progress
+    "j-hui/fidget.nvim",
+    event = "LspAttach",
+    opts = require("configs.fidget"),
   },
 
   -- { -- Git integration for buffers

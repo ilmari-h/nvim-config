@@ -1,14 +1,18 @@
 local function config()
   local options = {
     completion = {
-      list = { selection = { auto_insert = false } },
+      list = { selection = { preselect = false, auto_insert = false } },
       documentation = {
         auto_show = true,
         window = { border = "rounded" },
       },
       ghost_text = { enabled = true },
     },
-    keymap = { preset = "super-tab" },
+    keymap = {
+      preset = "enter",
+      ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+      ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+    },
     sources = {
       default = {
         "buffer",

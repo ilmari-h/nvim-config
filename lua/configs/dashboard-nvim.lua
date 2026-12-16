@@ -15,7 +15,15 @@ local function config()
       header = vim.split(header, "\n"),
       center = {
         { icon = " ", desc = " New File", key = "n", action = "ene | start" },
-        { icon = "󱋢 ", desc = " Recent Files", key = "r", action = "bro o" },
+        {
+          icon = " ",
+          desc = " Recent Projects",
+          key = "r",
+          action = function()
+            require("lazy").load({ plugins = { "telescope.nvim" } })
+            require("projects").pick()
+          end,
+        },
         {
           icon = " ",
           icon_hl = "DiagnosticInfo",
