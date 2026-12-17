@@ -26,5 +26,5 @@ o.wrap = false
 diagnostic.config({
   float = { border = "rounded" },
   signs = { text = { [sev.ERROR] = "󰅚", [sev.WARN] = "󰀪", [sev.INFO] = "󰋽", [sev.HINT] = "󰌶" } },
-  virtual_text = true,
+  virtual_text = false,
 })

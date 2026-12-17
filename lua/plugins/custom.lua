@@ -36,6 +36,20 @@ return {
         end,
         desc = "Telescope Live Grep",
       },
+      {
+        "<leader>s",
+        function()
+          require("symbol_picker").open()
+        end,
+        desc = "Telescope Document Symbols (Sorted)",
+      },
+      {
+        "<leader>tf",
+        function()
+          require("win_picker").open()
+        end,
+        desc = "Telescope Find Window (All Tab Pages)",
+      },
     },
   },
 
@@ -63,9 +77,18 @@ return {
     opts = require("configs.fidget"),
   },
 
-  -- { -- Git integration for buffers
-  --   "lewis6991/gitsigns.nvim",
-  --   event = "VeryLazy",
-  --   opts = {},
-  -- },
+  { -- Git integration for buffers
+    "lewis6991/gitsigns.nvim",
+    event = { "BufNewFile", "BufReadPre" },
+    opts = require("configs.gitsigns"),
+    keys = {
+      {
+        "<leader>G",
+        function()
+          require("gitsigns").diffthis(nil, { unified = true })
+        end,
+        desc = "Git Toggle Inline Diff",
+      },
+    },
+  },
 }

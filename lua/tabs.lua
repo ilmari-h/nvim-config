@@ -110,34 +110,6 @@ function M.open(path, opts)
   M.jump(win, opts.pos)
 end
 
-function M.step(delta)
-  local wins = M.editor_wins(0)
-  local idx
-  for i, win in ipairs(wins) do
-    if win == api.nvim_get_current_win() then
-      idx = i
-    end
-  end
-  local target
-  if idx then
-    target = wins[idx + delta]
-  else
-    target = delta > 0 and wins[1] or wins[#wins]
-  end
-  if not target then
-    local tabs = api.nvim_list_tabpages()
-    local cur = vim.fn.tabpagenr()
-    local next_tab = tabs[(cur - 1 + delta) % #tabs + 1]
-    local next_wins = M.editor_wins(next_tab)
-    target = delta > 0 and next_wins[1] or next_wins[#next_wins]
-    if not target then
-      api.nvim_set_current_tabpage(next_tab)
-      return
-    end
-  end
-  M.goto_win(target)
-end
-
 --- Returns false when the user cancels.
 local function confirm_unsaved(buf)
   if not vim.bo[buf].modified or #vim.fn.win_findbuf(buf) > 1 then

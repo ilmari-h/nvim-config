@@ -6,6 +6,7 @@ local function config()
   local servers = {
     "lua_ls",
     "rust_analyzer",
+    "vtsls",
     -- "basedpyright",
   }
 
@@ -20,6 +21,31 @@ local function config()
           }),
         },
       },
+    },
+  })
+  local ts_settings = {
+    updateImportsOnFileMove = { enabled = "always" },
+    suggest = { completeFunctionCalls = true },
+    preferences = { importModuleSpecifier = "non-relative" },
+    inlayHints = {
+      parameterNames = { enabled = "literals" },
+      parameterTypes = { enabled = true },
+      variableTypes = { enabled = false },
+      propertyDeclarationTypes = { enabled = true },
+      functionLikeReturnTypes = { enabled = true },
+      enumMemberValues = { enabled = true },
+    },
+  }
+  lsp.config("vtsls", {
+    settings = {
+      complete_function_calls = true,
+      vtsls = {
+        autoUseWorkspaceTsdk = true,
+        enableMoveToFileCodeAction = true,
+        experimental = { completion = { enableServerSideFuzzyMatch = true } },
+      },
+      typescript = vim.tbl_extend("force", ts_settings, { tsserver = { maxTsServerMemory = 8192 } }),
+      javascript = ts_settings,
     },
   })
   -- lsp.config("basedpyright", {
