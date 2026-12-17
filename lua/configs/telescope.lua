@@ -14,6 +14,7 @@ local function config()
       lsp_references = { mappings = file_mappings, include_declaration = false },
       lsp_incoming_calls = { mappings = file_mappings },
       lsp_definitions = { mappings = file_mappings, jump_type = "never" },
+      lsp_implementations = { mappings = file_mappings, jump_type = "never" },
     },
   }
 

@@ -20,7 +20,7 @@ o.splitbelow = true
 o.splitright = true
 o.undofile = true
 o.whichwrap = "b,s,<,>,[,]"
-o.wrap = false
+o.wrap = true
 
 -- diagnostic options
 diagnostic.config({

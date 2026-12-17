@@ -59,12 +59,11 @@ map("n", "<A-i>", "<cmd>terminal<CR><cmd>startinsert<CR>", { desc = "Terminal Op
 
 -- option
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Highlight Clear" })
-vim.api.nvim_create_user_command("Setwrap", function()
+map("n", "<leader>cw", function()
   local wo = vim.wo
-  vim.notify("wrap: " .. (wo.wrap and "off" or "on"))
   wo.wrap = not wo.wrap
+  vim.notify("wrap: " .. (wo.wrap and "on" or "off"))
 end, { desc = "Wrap Toggle" })
-vim.cmd([[cnoreabbrev <expr> setwrap getcmdtype() == ":" && getcmdline() ==# "setwrap" ? "Setwrap" : "setwrap"]])
 
 -- LSP
 map("n", "<leader>d", function()
@@ -80,19 +79,33 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>gr", function()
       require("telescope.builtin").lsp_references()
     end, { buffer = args.buf, desc = "LSP References (Telescope)" })
-    map("n", "<leader>gd", function()
-      vim.lsp.buf.definition({
-        on_list = function(list)
-          if #list.items == 1 then
-            local item = list.items[1]
-            vim.cmd("normal! m'")
-            require("tabs").open(item.filename, { pos = { item.lnum, item.col } })
-          elseif #list.items > 1 then
-            require("telescope.builtin").lsp_definitions()
-          end
-        end,
-      })
-    end, { buffer = args.buf, desc = "LSP Definition (Tab Page Aware)" })
+    local function jump_or_pick(lsp_fn, picker)
+      return function()
+        lsp_fn({
+          on_list = function(list)
+            if #list.items == 1 then
+              local item = list.items[1]
+              vim.cmd("normal! m'")
+              require("tabs").open(item.filename, { pos = { item.lnum, item.col } })
+            elseif #list.items > 1 then
+              require("telescope.builtin")[picker]()
+            end
+          end,
+        })
+      end
+    end
+    map(
+      "n",
+      "<leader>gd",
+      jump_or_pick(vim.lsp.buf.definition, "lsp_definitions"),
+      { buffer = args.buf, desc = "LSP Definition (Tab Page Aware)" }
+    )
+    map(
+      "n",
+      "<leader>gi",
+      jump_or_pick(vim.lsp.buf.implementation, "lsp_implementations"),
+      { buffer = args.buf, desc = "LSP Implementation (Tab Page Aware)" }
+    )
     map("n", "<leader>gc", function()
       require("telescope.builtin").lsp_incoming_calls()
     end, { buffer = args.buf, desc = "LSP Incoming Calls (Telescope)" })
