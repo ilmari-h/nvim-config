@@ -11,7 +11,17 @@ return {
     "rebelot/kanagawa.nvim",
     lazy = false,
     config = function()
-      require("kanagawa").setup({ theme = "dragon" })
+      require("kanagawa").setup({
+        theme = "dragon",
+        -- gitsigns links its word-diff groups to TermCursor (reverse video).
+        overrides = function()
+          return {
+            GitSignsAddInline = { bg = "#3b4a35" },
+            GitSignsDeleteInline = { bg = "#5c2e37" },
+            GitSignsChangeInline = { link = "DiffText" },
+          }
+        end,
+      })
       vim.cmd.colorscheme("kanagawa-dragon")
     end,
   },

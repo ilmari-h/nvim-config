@@ -2,39 +2,6 @@ local M = {}
 
 local api = vim.api
 
-local KIND_ORDER = {
-  "Module",
-  "Namespace",
-  "Package",
-  "Class",
-  "Struct",
-  "Interface",
-  "Enum",
-  "TypeParameter",
-  "Constructor",
-  "Function",
-  "Method",
-  "Constant",
-  "Variable",
-  "Field",
-  "Property",
-  "EnumMember",
-  "Event",
-  "Operator",
-  "Key",
-  "Object",
-  "Array",
-  "String",
-  "Number",
-  "Boolean",
-  "Null",
-  "File",
-}
-local KIND_RANK = {}
-for i, kind in ipairs(KIND_ORDER) do
-  KIND_RANK[kind] = i
-end
-
 -- Same glyphs as the blink.cmp completion menu, plus the LSP kinds it omits.
 local KIND_ICONS = {
   Module = "󰅩",
@@ -79,15 +46,10 @@ local TS_KINDS = {
 
 local function sort(items)
   table.sort(items, function(a, b)
-    local ra, rb = KIND_RANK[a.kind] or math.huge, KIND_RANK[b.kind] or math.huge
-    if ra ~= rb then
-      return ra < rb
+    if a.lnum ~= b.lnum then
+      return a.lnum < b.lnum
     end
-    local na, nb = a.name:lower(), b.name:lower()
-    if na ~= nb then
-      return na < nb
-    end
-    return a.lnum < b.lnum
+    return a.col < b.col
   end)
   return items
 end
@@ -177,7 +139,7 @@ local function show(items, source)
   })
 
   pickers
-    .new({}, {
+    .new({ sorting_strategy = "ascending" }, {
       prompt_title = "Symbols (" .. source .. ")",
       finder = finders.new_table({
         results = sort(items),
